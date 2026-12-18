@@ -1,0 +1,9 @@
+# 내 컴퓨터의 MySQL 을 바라봅니다. 비밀 값은 파일에 적지 않고 환경변수로 받습니다.
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME:umc_movie}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
+
+cors:
+  allowed-origins: http://localhost:5173,http://localhost:3000

@@ -2,6 +2,12 @@
 
 9주차 Next.js App Router 앱을 배포 환경에 맞게 옮긴 프로젝트입니다.
 
+- 운영: https://umcine-lyart.vercel.app/
+- Preview: https://umcine-git-preview-week10-ww123ok.vercel.app/
+- 개인 배포 저장소: https://github.com/ww123ok/umcine
+- 개인 배포 저장소의 프로젝트 루트: `./`
+- 운영 브랜치: `main`, Preview 브랜치: `preview/week10`
+
 ## 로컬 실행
 
 ```sh
@@ -37,3 +43,14 @@ pnpm build
 ```
 
 배포 후에는 홈·검색·상세·북마크를 확인하고, 회원 API가 연결된 환경에서는 회원가입·로그인·내 정보·즐겨찾기·평점도 확인합니다. 운영 배포의 문구 수정은 `src/screens/movies/movie-list-page.tsx`에서 진행합니다.
+
+## 배포 확인 결과
+
+- 첫 운영 배포: `92f0ee0`, 완료 화면 기준 24초
+- Preview: `c5b7f0c`, Ready까지 26초. Preview 문구와 당시 운영 문구가 분리되는 것을 확인했습니다.
+- 운영 문구 변경: `9308b42`, Ready까지 27초. 기존 운영 주소에서 `지금 인기 있는 영화`가 표시됩니다.
+- Instant Rollback으로 첫 배포의 `영화 목록`을 복구한 뒤 최신 배포를 다시 승격했습니다. 운영 자동 도메인 할당도 활성 상태입니다.
+- 배포 주소에서 TMDB 목록·검색·상세 조회와 북마크 새로고침 유지를 확인했습니다.
+- Hobby Web Analytics를 켰으며 첫 집계에서 방문자 1명·페이지 조회 3건을 확인했습니다.
+
+회원 API는 공개 HTTPS 백엔드를 `BACKEND_API_BASE_URL`에 등록해 연결합니다. 현재 프론트 배포에는 TMDB 서버 토큰을 등록했습니다.

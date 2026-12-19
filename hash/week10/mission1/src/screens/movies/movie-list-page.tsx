@@ -38,7 +38,7 @@ export function MovieListPage({ page }: { page: number }) {
       <div className="mx-auto max-w-[1328px] px-6 pb-20 pt-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-[32px]">
-            영화 목록
+            지금 인기 있는 영화
           </h1>
           <div className="flex items-center gap-2">
             <label htmlFor="movie-sort" className="text-sm font-medium text-[#6b7280]">

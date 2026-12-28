@@ -1,11 +1,12 @@
+# 공통 설정입니다. 환경마다 달라지는 값은 application-{profile}.yaml 로 뺐습니다.
 spring:
-  datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:umc_movie}
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD}
+  application:
+    name: umc-movie
+  profiles:
+    active: local          # 환경변수 SPRING_PROFILES_ACTIVE 가 있으면 그쪽이 이깁니다
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: validate   # 운영 데이터를 앱 시작 시 자동 변경하지 않습니다
     open-in-view: false
   lifecycle:
     timeout-per-shutdown-phase: 20s
@@ -17,3 +18,17 @@ server:
 jwt:
   secret: ${JWT_SECRET}
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 50ms,100ms,200ms,300ms,500ms,800ms,1500ms,3s
